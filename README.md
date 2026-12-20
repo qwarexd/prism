@@ -42,14 +42,14 @@ cp Directory.Build.props.template Directory.Build.props
 
 ```bash
 # Если dotnet в ~/.dotnet или другом месте:
-/home/flakes/dotnet/dotnet restore
-/home/flakes/dotnet/dotnet build
+/home/$USER/dotnet/dotnet restore
+/home/$USER/dotnet/dotnet build
 
 # Release сборка
-/home/flakes/dotnet/dotnet build -c Release
+/home/$USER/dotnet/dotnet build -c Release
 
 # Очистка
-/home/flakes/dotnet/dotnet clean
+/home/$USER/dotnet/dotnet clean
 ```
 
 ## Тестирование на Linux
@@ -77,22 +77,6 @@ cd "/path/to/Among Us"
 Или через Steam launch options:
 ```
 --doorstop-enable true --doorstop-target-assembly BepInEx/core/BepInEx.Preloader.dll %command%
-```
-
-## Структура проекта
-
-```
-prism/
-├── Prism.csproj                  # Файл проекта
-├── Prism.cs                      # Основной плагин
-├── README.md                     # Этот файл
-├── .gitignore                    # Игнорируемые файлы
-├── NuGet.config                  # Источники пакетов (bepinex + nuget.org)
-├── Directory.Build.props.template # Шаблон пути к игре
-└── bin/Debug/net6.0/             # Результат сборки
-    ├── Prism.dll                 # Плагин
-    ├── Prism.pdb                 # Символы отладки
-    └── Prism.deps.json           # Зависимости
 ```
 
 ## Проверка работоспособности
