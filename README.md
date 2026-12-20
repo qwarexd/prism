@@ -1,7 +1,7 @@
 # Prism
 
 Мод для Among Us, добавляющий маленьких плюшек и различные QoL фичи.
-Использует только **BepInEx + IL2CPP** (без Reactor API).
+Использует только **BepInEx + IL2CPP**.
 
 ## Зависимости
 
@@ -56,6 +56,7 @@ cp Directory.Build.props.template Directory.Build.props
 
 ### Проблема с консолью BepInEx
 На Linux BepInEx показывает только последние XX строк консоли. Этот мод решает проблему **файловым логированием**.
+> очень временно решение проблемы
 
 ### Логи
 Логи пишутся в: `BepInEx/logs/Prism_YYYYMMDD_HHMMSS.log`
