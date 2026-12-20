@@ -1,0 +1,23 @@
+# Build outputs
+bin/
+obj/
+
+# IDE
+.vscode/
+.idea/
+*.sln
+*.userprefs
+
+# Logs
+*.log
+BepInEx/logs/
+
+# NuGet packages
+packages/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local build props (contains game path)
+Directory.Build.props
