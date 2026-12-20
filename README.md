@@ -1,4 +1,4 @@
-# Prism - Among Us Mod
+# Prism
 
 Мод для Among Us, добавляющий маленьких плюшек и различные QoL фичи.
 Использует только **BepInEx + IL2CPP** (без Reactor API).
