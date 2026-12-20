@@ -24,7 +24,7 @@
 
 **Вариант 1: Переменная окружения (fish shell)**
 ```fish
-set -x AmongUsGamePath "/home/username/.steam/steam/steamapps/common/Among Us"
+set -x AmongUsGamePath "/home/$USER/.steam/steam/steamapps/common/Among Us"
 ```
 
 **Вариант 2: Directory.Build.props** (скопируйте шаблон)
