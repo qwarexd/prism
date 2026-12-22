@@ -21,11 +21,11 @@ jobs:
           dotnet-version: 6.0.x
 
       - name: Build abobiki
-        run: dotnet build prism.csproj -c Release -o build/
+        run: dotnet build Prism.csproj -c Release -o build/
 
       - name: Upload prism artifact
         uses: actions/upload-artifact@v6
         with:
           name: prism
-          path: build/prism.dll
+          path: build/Prism.dll
           retention-days: 1

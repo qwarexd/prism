@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Path to the Among Us folder (the one that contains BepInEx). Copy this file to Directory.Build.props and edit. -->
+    <AmongUsGamePath>/home/USERNAME/.local/share/Steam/steamapps/common/Among Us</AmongUsGamePath>
+  </PropertyGroup>
+</Project>

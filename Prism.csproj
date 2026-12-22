@@ -16,7 +16,26 @@
     <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.1.0-rc.1" PrivateAssets="all" />
     <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" PrivateAssets="all" ExcludeAssets="runtime;native" />
     <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" PrivateAssets="all" />
-    <PackageReference Include="Lib.Harmony" Version="2.4.3" />
   </ItemGroup>
+
+  <!--
+    Copy the built plugin into the game's BepInEx/plugins folder.
+    AmongUsGamePath comes from Directory.Build.props (local, gitignored) or an environment variable.
+    If it isn't set (e.g. in CI), the copy is skipped.
+  -->
+  <Target Name="CopyToGamePlugins" AfterTargets="Build" Condition="'$(AmongUsGamePath)' != ''">
+    <PropertyGroup>
+      <PluginsDir>$([MSBuild]::EnsureTrailingSlash('$(AmongUsGamePath)'))BepInEx/plugins/</PluginsDir>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(AmongUsGamePath)/BepInEx')" Text="BepInEx folder not found in AmongUsGamePath: $(AmongUsGamePath)" />
+    <!--
+      Copy to a temp file, then rename over the old DLL. On Linux the rename is atomic and gives a new inode,
+      so a running game keeps its already-loaded copy intact instead of having the file rewritten under it.
+      BepInEx only loads *.dll, so the .tmp file is never picked up.
+    -->
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(PluginsDir)$(TargetFileName).tmp" />
+    <Move SourceFiles="$(PluginsDir)$(TargetFileName).tmp" DestinationFiles="$(PluginsDir)$(TargetFileName)" OverwriteReadOnlyFiles="false" />
+    <Message Importance="high" Text="Prism -> $(PluginsDir)$(TargetFileName)" />
+  </Target>
 
 </Project>
