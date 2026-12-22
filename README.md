@@ -52,6 +52,18 @@ cp Directory.Build.props.template Directory.Build.props
 /home/$USER/dotnet/dotnet clean
 ```
 
+## Версия и релиз
+
+Версия задаётся в одном месте: `<Version>` в `Prism.csproj`. Из неё берутся версия DLL и версия плагина в BepInEx (через `BepInEx.AutoPlugin`).
+
+Релиз:
+1. Поменять `<Version>` в `Prism.csproj` и закоммитить.
+2. Поставить тег с той же версией и запушить: `git tag v1.2.3 && git push origin v1.2.3`.
+
+Workflow `release.yml` проверит, что тег совпадает с `<Version>`, соберёт DLL и создаст GitHub Release с `Prism.dll`. Если версии не совпадают, релиз не создаётся.
+
+`build.yml` собирает тестовые DLL для pull request и ручного запуска, артефакт хранится 1 день.
+
 ## Тестирование на Linux
 
 ### Проблема с консолью BepInEx

@@ -10,8 +10,10 @@ using HarmonyLib;
 
 namespace Prism;
 
-[BepInPlugin(PluginInfo.GUID, PluginInfo.Name, PluginInfo.Version)]
-public class PrismPlugin : BasePlugin
+// BepInEx.AutoPlugin generates [BepInPlugin] plus Id/Name/Version from the project file.
+// Version comes from <Version> in Prism.csproj; the Id is fixed here because the config file name depends on it.
+[BepInAutoPlugin("com.prism.amongus")]
+public partial class PrismPlugin : BasePlugin
 {
     public static ManualLogSource LoggerInstance { get; private set; } = null!;
     public static string LogFilePath { get; private set; } = null!;
@@ -32,15 +34,15 @@ public class PrismPlugin : BasePlugin
         // Setup file logging for Linux (BepInEx console truncates output)
         SetupFileLogging();
 
-        LoggerInstance.LogInfo($"=== {PluginInfo.Name} v{PluginInfo.Version} Loading ===");
-        LoggerInstance.LogInfo($"GUID: {PluginInfo.GUID}");
+        LoggerInstance.LogInfo($"=== {Name} v{Version} Loading ===");
+        LoggerInstance.LogInfo($"GUID: {Id}");
         LoggerInstance.LogInfo($"Log file: {LogFilePath}");
         LoggerInstance.LogInfo($"Config: ChatBubbleOwnMessagesLeft = {ChatBubbleOwnMessagesLeft.Value}");
         LoggerInstance.LogInfo($"Config: HideLobbyInfoPane = {HideLobbyInfoPane.Value}");
 
         // Apply Harmony patches
         // Patch class by class: with PatchAll a single broken patch aborts all patches after it.
-        var harmony = new Harmony(PluginInfo.GUID);
+        var harmony = new Harmony(Id);
         foreach (var type in AccessTools.GetTypesFromAssembly(Assembly.GetExecutingAssembly()))
         {
             if (type.GetCustomAttributes(typeof(HarmonyPatch), false).Length == 0) continue;
@@ -54,7 +56,7 @@ public class PrismPlugin : BasePlugin
             }
         }
 
-        LoggerInstance.LogInfo($"=== {PluginInfo.Name} Loaded Successfully ===");
+        LoggerInstance.LogInfo($"=== {Name} Loaded Successfully ===");
     }
 
     private void SetupConfig()
@@ -122,13 +124,6 @@ public class PrismPlugin : BasePlugin
             }
         }
     }
-}
-
-public static class PluginInfo
-{
-    public const string GUID = "com.prism.amongus";
-    public const string Name = "Prism";
-    public const string Version = "1.0.0";
 }
 
 // Chat bubble patch: move own messages to left side
