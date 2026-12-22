@@ -20,7 +20,7 @@ jobs:
         with:
           dotnet-version: 6.0.x
 
-      - name: Build abobiki
+      - name: Build Prism
         run: dotnet build Prism.csproj -c Release -o build/
 
       - name: Upload prism artifact
